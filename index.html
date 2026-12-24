@@ -5,55 +5,70 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- ═══════════════════════════════════════════════════════════════════
-       ПОРТФОЛИО · AI WEB DESIGN · стиль резюме (тёмное стекло + лайм)
+       ПОРТФОЛИО · AI WEB DESIGN · v1.1
        ═══════════════════════════════════════════════════════════════════
-       КОНЦЕПЦИЯ: сначала живой продукт, потом Figma — если ещё нужна.
-       Порядок этапов в «Подходе» намеренный: 03 Launch → 04 Design.
-       Разъяснение — в яркой карточке P.S. (БЛОК 5.5).
+       ИСПРАВЛЕНО В ЭТОЙ ВЕРСИИ:
+         1. Telegram: было t.me/@WwwValera → стало t.me/WwwValera
+            (знак @ в пути ломает ссылку и кидает на главную Telegram)
+         2. Email: было href="volynia7@yandex.ru" → стало mailto:…
+            (без mailto: браузер считал это файлом → 404 GitHub Pages)
+         3. OG: og:image теперь ОТНОСИТЕЛЬНЫЙ путь img/og-cover.jpg —
+            работает в любом репозитории, не тянет картинку из чужого.
+            После замены обложки сбрось кэш Telegram через @WebpageBot.
+         4. Мобилки: min-width:0 у grid/flex-детей + сжимаемый URL в рамке —
+            hero больше не вылезает за карточку на узких экранах.
 
        КАРТА ФАЙЛА:
-         БЛОК 0 · SEO и мета
-         БЛОК 1 · Шапка (без B2B-кнопки, только «Резюме»)
-         БЛОК 2 · Hero (первый экран, влезает без прокрутки)
-         БЛОК 3 · Работы (4 карточки + лайтбокс-кейсы)
-         БЛОК 4 · Слайдер «Figma ↔ Live»
+         БЛОК 0 · SEO / OG
+         БЛОК 1 · Шапка
+         БЛОК 2 · Hero
+         БЛОК 3 · Работы (4 карточки + лайтбокс)
+         БЛОК 4 · Слайдер Figma ↔ Live (Photo Session)
          БЛОК 5 · Подход (01 ЦА → 02 Промпт → 03 Launch → 04 Figma)
-         БЛОК 5.5 · P.S. — почему продукт раньше Figma
+         БЛОК 5.5 · P.S. — сначала продукт
          БЛОК 6 · Стек
          БЛОК 7 · Контакт / футер
          БЛОК 8 · Лайтбокс
          БЛОК 9 · Скрипты
 
-       ЧЕК-ЛИСТ КАРТИНОК (папка img/):
-         img/flagman-cover.webp · flagman-1.webp · flagman-2.webp
-         img/beauty-cover.webp  · beauty-1.webp  · beauty-2.webp
-         img/water-cover.webp   · water-1.webp   · water-2.webp
-         img/photo-cover.webp   · photo-1.webp   · photo-2.webp
-         img/figma-flagman.webp — слайдер: экспорт фрейма Figma (1600×1000)
-         img/live-flagman.webp  — слайдер: скрин живого сайта (та же ширина!)
-         img/og-cover.jpg       — превью ссылки (1200×630)
+       КАРТИНКИ (папка img/):
+         flagman-cover.webp · flagman-1.webp · flagman-2.webp
+         beauty-cover.webp  · beauty-1.webp  · beauty-2.webp
+         water-cover.webp   · water-1.webp   · water-2.webp
+         photo-cover.webp   · photo-1.webp   · photo-2.webp
+         Слайдер: img/figma-photo.webp + img/live-photo.webp
+           (если файлы называются figma-flagman / live-flagman —
+            они подхватятся автоматически как запасной вариант)
+         og-cover.jpg — превью ссылки, 1200×630, лежит в img/
        Нет файла — появится заглушка с его именем, страница не ломается.
-
-       ЗАМЕНИ на своё: Telegram (2 места), email, имя репозитория в og:url/canonical.
        ═══════════════════════════════════════════════════════════════════ -->
 
-  <!-- ═══ БЛОК 0 · SEO И МЕТА ═══ -->
+  <!-- ═══ БЛОК 0 · SEO / OG ═══ -->
   <title>Валерий Волынец — AI Web Design | Портфолио</title>
   <meta name="description" content="AI Web Design: сначала живой продукт, потом Figma — если нужно. Четыре сайта уже онлайн: смотри, листай, тести." />
   <meta name="theme-color" content="#0f1115" />
-  <!-- ЗАМЕНИ: «portfolio» на имя своего репозитория (2 места ниже) -->
+
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Valerii Volynets · AI Web Design" />
   <meta property="og:title" content="Валерий Волынец — AI Web Design | Портфолио" />
   <meta property="og:description" content="Сначала живой продукт, потом Figma — если нужно. Четыре сайта уже онлайн." />
-  <meta property="og:url" content="https://volynia713-pixel.github.io/portfolio/" />
-  <meta property="og:image" content="https://volynia713-pixel.github.io/portfolio/img/og-cover.jpg" />
+  <meta property="og:locale" content="ru_RU" />
+  <!-- КАРТИНКА OG: относительный путь — Telegram сам достроит адрес текущего репозитория.
+       Если хочешь абсолютный: https://volynia713-pixel.github.io/ИМЯ-РЕПО/img/og-cover.jpg -->
+  <meta property="og:image" content="img/og-cover.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <link rel="canonical" href="https://volynia713-pixel.github.io/portfolio/" />
+  <meta property="og:image:alt" content="Сначала — живой сайт. Figma — потом. Портфолио AI Web Design" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Валерий Волынец — AI Web Design | Портфолио" />
+  <meta name="twitter:description" content="Сначала живой продукт, потом Figma — если нужно. Четыре сайта уже онлайн." />
+  <meta name="twitter:image" content="img/og-cover.jpg" />
+  <link rel="canonical" href="./" />
+
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090c'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23d8ff62'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     /* ═══ ТОКЕНЫ — из резюме ═══ */
@@ -87,13 +102,11 @@
       background: linear-gradient(180deg, #0a0b10 0%, #09090c 100%);
       letter-spacing: 0.01em;
     }
-    /* Скроллбар в палитре страницы */
     ::-webkit-scrollbar { width: 10px; height: 10px; }
     ::-webkit-scrollbar-track { background: #0b0c10; }
     ::-webkit-scrollbar-thumb { background: rgba(216,255,98,0.22); border-radius: 8px; border: 2px solid #0b0c10; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(216,255,98,0.45); }
 
-    /* фирменная сетка-миллиметровка */
     body::before {
       content: "";
       position: fixed; inset: 0; pointer-events: none;
@@ -104,13 +117,11 @@
       mask-image: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.08));
       z-index: 0;
     }
-    /* лёгкое зерно */
     body::after {
       content: "";
       position: fixed; inset: 0; pointer-events: none; opacity: 0.05; z-index: 0;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
     }
-    /* дрейфующие световые пятна */
     .aura { position: fixed; border-radius: 50%; filter: blur(90px); pointer-events: none; z-index: 0; }
     .aura--lime { width: 52vmax; height: 52vmax; top: -18vmax; right: -12vmax; background: radial-gradient(circle, rgba(216,255,98,0.15), transparent 60%); animation: drift1 30s ease-in-out infinite alternate; }
     .aura--cyan { width: 46vmax; height: 46vmax; bottom: -20vmax; left: -14vmax; background: radial-gradient(circle, rgba(145,240,255,0.12), transparent 60%); animation: drift2 36s ease-in-out infinite alternate; }
@@ -171,7 +182,7 @@
       background: rgba(9,9,12,0.68); border-bottom: 1px solid rgba(255,255,255,0.08);
     }
     .nav-inner { height: var(--nav-h); display: flex; align-items: center; gap: 14px; }
-    .brand { display: flex; flex-direction: column; line-height: 1.15; text-decoration: none; color: var(--text); }
+    .brand { display: flex; flex-direction: column; line-height: 1.15; text-decoration: none; color: var(--text); min-width: 0; }
     .brand strong { font-size: 14px; letter-spacing: -0.01em; }
     .brand span { font-size: 9px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--soft); }
     .nav-links { display: flex; gap: 2px; margin-left: auto; }
@@ -196,8 +207,8 @@
     }
     .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; position: relative; z-index: 1; }
     .meta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-    h1 { margin: 10px 0 0; font-size: clamp(36px, 5.4vw, 68px); line-height: 0.98; letter-spacing: -0.045em; font-weight: 800; }
-    .headline-sub { margin: 18px 0 0; max-width: 58ch; font-size: clamp(15px, 1.6vw, 18px); line-height: 1.7; color: #d7d9df; }
+    h1 { margin: 10px 0 0; font-size: clamp(36px, 5.4vw, 68px); line-height: 0.98; letter-spacing: -0.045em; font-weight: 800; overflow-wrap: break-word; }
+    .headline-sub { margin: 18px 0 0; max-width: 58ch; font-size: clamp(15px, 1.6vw, 18px); line-height: 1.7; color: #d7d9df; overflow-wrap: break-word; }
     .headline-sub strong { color: var(--accent); font-weight: 700; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
     .stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 22px; }
@@ -209,20 +220,27 @@
 
     /* Рамка браузера */
     .frame { border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: #0d0e13; }
-    .frame-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.04); }
+    .frame-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.04); min-width: 0; }
     .frame-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.18); flex: none; }
-    .frame-url { margin-left: 8px; font-size: 11px; color: var(--soft); letter-spacing: 0.04em; background: rgba(255,255,255,0.04); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .frame-url {
+      flex: 0 1 auto; min-width: 0;
+      margin-left: 8px; font-size: 11px; color: var(--soft); letter-spacing: 0.04em;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--line);
+      padding: 4px 10px; border-radius: 999px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
     .shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
     .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s ease; }
     .shot-badge {
       position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 2;
       display: flex; align-items: center; justify-content: space-between; gap: 14px;
-      padding: 12px 14px; border-radius: 16px;
+      padding: 12px 14px; border-radius: 16px; min-width: 0;
       backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       background: rgba(8,8,11,0.5); border: 1px solid rgba(255,255,255,0.10);
     }
-    .shot-badge .t { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .shot-badge .t { font-size: 12px; color: var(--muted); line-height: 1.45; min-width: 0; }
     .shot-badge .t strong { display: block; color: var(--text); font-size: 15px; margin-bottom: 2px; }
+    .shot-badge .btn { flex: none; }
 
     /* Заглушка отсутствующей картинки */
     .img-ph {
@@ -251,14 +269,14 @@
       padding: 16px; display: flex; flex-direction: column; gap: 13px;
       transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
     }
-    /* Ховер без верхних подсвет-линий: подъём + рамка + мягкое свечение */
+    /* Ховер без верхних подсвет-линий */
     .work-card:hover { transform: translateY(-4px); border-color: rgba(216,255,98,0.35); box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 44px rgba(216,255,98,0.06); }
     .work-card:hover .shot img { transform: scale(1.035); }
     .work-card .frame { cursor: pointer; }
-    .work-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .work-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .work-num { text-transform: uppercase; letter-spacing: 0.18em; font-size: 11px; color: var(--soft); }
     .work-card h3 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
-    .work-desc { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.65; }
+    .work-desc { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.65; overflow-wrap: break-word; }
     .work-actions { display: flex; gap: 10px; margin-top: auto; flex-wrap: wrap; }
 
     /* ═══ БЛОК 4 · СЛАЙДЕР FIGMA ↔ LIVE ═══ */
@@ -287,7 +305,7 @@
     .cmp-badge--l { left: 12px; color: var(--accent-2); }
     .cmp-badge--r { right: 12px; color: var(--accent); }
     .compare-caption { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
-    .cmp-meta { display: flex; flex-direction: column; gap: 3px; }
+    .cmp-meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
     .cmp-meta strong { font-size: 14px; letter-spacing: -0.01em; }
     .cmp-meta span { font-size: 11.5px; color: var(--soft); letter-spacing: 0.06em; }
 
@@ -298,9 +316,9 @@
     .xp-meta strong { display: block; color: var(--accent); font-size: 13px; }
     .xp-opt { display: inline-block; margin-top: 8px; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-2); border: 1px dashed rgba(145,240,255,0.5); background: rgba(145,240,255,0.05); padding: 5px 9px; border-radius: 999px; }
     .xp-content h4 { margin: 0 0 8px; font-size: 19px; letter-spacing: -0.02em; }
-    .xp-content p { margin: 0 0 12px; color: #d9dbe1; line-height: 1.75; font-size: 14.5px; }
+    .xp-content p { margin: 0 0 12px; color: #d9dbe1; line-height: 1.75; font-size: 14.5px; overflow-wrap: break-word; }
 
-    /* ═══ БЛОК 5.5 · P.S. — яркий, но не кричащий ═══ */
+    /* ═══ БЛОК 5.5 · P.S. ═══ */
     .ps-card {
       position: relative; overflow: hidden;
       border-radius: 22px; border: 1px solid rgba(216,255,98,0.32);
@@ -341,12 +359,12 @@
     .footer-card { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; border-radius: var(--radius-xl); border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03)); padding: 30px; box-shadow: var(--shadow); }
     .footer-card h2 { margin: 10px 0 12px; font-size: clamp(26px, 3.4vw, 40px); letter-spacing: -0.035em; line-height: 1.1; }
     .footer-card h2 strong { color: var(--accent); }
-    .footer-card .lead { margin: 0 0 20px; color: #d7d9df; line-height: 1.7; font-size: 15px; max-width: 52ch; }
+    .footer-card .lead { margin: 0; color: #d7d9df; line-height: 1.7; font-size: 15px; max-width: 52ch; }
     .contact-block { display: grid; gap: 10px; align-content: start; }
     .contact-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 16px; border-radius: 16px; border: 1px solid var(--line); background: rgba(255,255,255,0.035); text-decoration: none; transition: border-color .25s, background .25s; }
     a.contact-row:hover { border-color: rgba(216,255,98,0.4); background: rgba(255,255,255,0.055); }
-    .contact-row span:first-child { color: var(--soft); text-transform: uppercase; letter-spacing: 0.12em; font-size: 10px; }
-    .contact-row span:last-child { color: var(--text); text-align: right; font-size: 13.5px; }
+    .contact-row span:first-child { color: var(--soft); text-transform: uppercase; letter-spacing: 0.12em; font-size: 10px; flex: none; }
+    .contact-row span:last-child { color: var(--text); text-align: right; font-size: 13.5px; min-width: 0; overflow-wrap: anywhere; }
     .legal { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 16px 0 40px; font-size: 12px; color: var(--soft); }
 
     /* ═══ БЛОК 8 · ЛАЙТБОКС ═══ */
@@ -375,17 +393,23 @@
     .lb-info p { margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.7; }
     .lb-meta { display: grid; gap: 8px; margin-bottom: 16px; }
     .lb-meta-row { display: flex; justify-content: space-between; gap: 14px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,0.035); }
-    .lb-meta-row span:first-child { color: var(--soft); text-transform: uppercase; letter-spacing: 0.12em; font-size: 10px; padding-top: 2px; }
-    .lb-meta-row span:last-child { color: var(--text); text-align: right; font-size: 13px; line-height: 1.5; }
+    .lb-meta-row span:first-child { color: var(--soft); text-transform: uppercase; letter-spacing: 0.12em; font-size: 10px; padding-top: 2px; flex: none; }
+    .lb-meta-row span:last-child { color: var(--text); text-align: right; font-size: 13px; line-height: 1.5; min-width: 0; overflow-wrap: anywhere; }
     .lb-info .btn { width: 100%; }
 
-    /* ═══ Появление: hero каскадом при загрузке, секции при скролле ═══ */
+    /* ═══ Появление ═══ */
     html.js [data-stage] { opacity: 0; transform: translateY(14px); animation: stageIn .7s cubic-bezier(.2,.7,.25,1) var(--d, 0s) forwards; }
     @keyframes stageIn { to { opacity: 1; transform: none; } }
     html.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
     html.js .reveal.visible { opacity: 1; transform: none; }
 
-    /* ═══ Hero влезает в экран на десктопе ═══ */
+    /* ═══ МОБИЛКИ: ничего не вылезает за карточки ═══
+       Причина прошлого бага: grid/flex-дети имеют min-width:auto,
+       и длинный URL в рамке браузера распирал колонку шире карточки. */
+    .hero-grid > *, .section-grid > *, .works-grid > *, .stack-grid > *,
+    .footer-card > *, .lb-grid > *, .xp-item > *, .stat-grid > * { min-width: 0; }
+
+    /* Hero влезает в экран на десктопе */
     @media (min-width: 1101px) {
       .hero { min-height: calc(100vh - var(--nav-h)); min-height: calc(100svh - var(--nav-h)); display: flex; align-items: center; }
       .hero .container { width: min(calc(100% - 32px), var(--max)); }
@@ -399,7 +423,6 @@
       .stat { padding: 13px; }
     }
 
-    /* ═══ Адаптив ═══ */
     @media (max-width: 1100px) {
       .hero-grid, .footer-card, .section-grid, .lb-grid { grid-template-columns: 1fr; }
       .section-title { position: static; }
@@ -414,6 +437,17 @@
       .ps-time { margin-left: 0; }
       .legal { justify-content: center; text-align: center; }
     }
+    @media (max-width: 480px) {
+      .shot-badge { padding: 10px 12px; gap: 10px; }
+      .shot-badge .t { font-size: 11px; }
+      .shot-badge .t strong { font-size: 13px; }
+      .hero-card { padding: 16px; }
+      .hero-grid { gap: 20px; }
+    }
+    @media (max-width: 400px) {
+      h1 { font-size: 32px; }
+      .btn { padding: 0 14px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       html.js .reveal, html.js [data-stage] { opacity: 1; transform: none; transition: none; animation: none; }
@@ -424,12 +458,11 @@
 </head>
 <body>
 
-  <!-- дрейфующий свет фона -->
   <div class="aura aura--lime" aria-hidden="true"></div>
   <div class="aura aura--cyan" aria-hidden="true"></div>
 
   <!-- ═══════════════════════════════════════════════════════════════
-       БЛОК 1 · ШАПКА — портфолио, без B2B-кнопки
+       БЛОК 1 · ШАПКА
        ═══════════════════════════════════════════════════════════════ -->
   <header class="nav">
     <div class="container nav-inner">
@@ -454,7 +487,7 @@
   <main id="top">
 
     <!-- ═══════════════════════════════════════════════════════════════
-         БЛОК 2 · HERO — продукт сначала, Figma потом
+         БЛОК 2 · HERO
          ═══════════════════════════════════════════════════════════════ -->
     <section class="hero">
       <div class="container">
@@ -537,7 +570,7 @@
           <article class="work-card reveal"
             data-imgs="img/flagman-cover.webp, img/flagman-1.webp, img/flagman-2.webp"
             data-role="Концепт, дизайн, верстка, запуск"
-            data-tools="AI-генерация, HTML/CSS/JS, Figma"
+            data-tools="Figma, AI-генерация, HTML/CSS/JS"
             data-ai="Концепт, тексты, ускорение верстки">
             <div class="frame">
               <div class="frame-bar">
@@ -566,7 +599,7 @@
           <article class="work-card reveal"
             data-imgs="img/beauty-cover.webp, img/beauty-1.webp, img/beauty-2.webp"
             data-role="Структура, дизайн, верстка, запуск"
-            data-tools="AI-тексты, HTML/CSS/JS, Figma"
+            data-tools="Figma, AI-тексты, HTML/CSS/JS"
             data-ai="Офферы и тексты, верстка">
             <div class="frame">
               <div class="frame-bar">
@@ -595,7 +628,7 @@
           <article class="work-card reveal"
             data-imgs="img/water-cover.webp, img/water-1.webp, img/water-2.webp"
             data-role="Конверсионная структура, дизайн, код"
-            data-tools="AI-копирайтинг, HTML/CSS/JS, Figma"
+            data-tools="Figma, AI-копирайтинг, HTML/CSS/JS"
             data-ai="Офферы под срочный спрос">
             <div class="frame">
               <div class="frame-bar">
@@ -624,7 +657,7 @@
           <article class="work-card reveal"
             data-imgs="img/photo-cover.webp, img/photo-1.webp, img/photo-2.webp"
             data-role="Сторителлинг, дизайн, верстка"
-            data-tools="AI-визуал, HTML/CSS/JS, Figma"
+            data-tools="Figma, AI-визуал, HTML/CSS/JS"
             data-ai="Фотовизуал, сценарий лендинга">
             <div class="frame">
               <div class="frame-bar">
@@ -654,9 +687,11 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════════
-         БЛОК 4 · СЛАЙДЕР «FIGMA ↔ LIVE»
-         Оба скрина: одна ширина (1600×1000), с самого верха страницы.
-         Другой проект в слайдере — поменяй два src и ссылку кнопки.
+         БЛОК 4 · СЛАЙДЕР «FIGMA ↔ LIVE» · Photo Session
+         СКРИНЫ: img/figma-photo.webp + img/live-photo.webp (1600×1000,
+         одна ширина, с верха страницы). Если у тебя файлы называются
+         figma-flagman.webp / live-flagman.webp — они подхватятся сами
+         через data-alt, ничего переименовывать не нужно.
          ═══════════════════════════════════════════════════════════════ -->
     <section class="section" id="compare">
       <div class="container section-grid">
@@ -670,11 +705,11 @@
           <div class="compare" id="compare-slider">
             <!-- Нижний слой: КАРТИНКА — скрин ЖИВОГО сайта -->
             <div class="layer layer--live">
-              <img src="img/live-beauty.webp" alt="Живой сайт Flagman Digital" data-fb loading="lazy" draggable="false" />
+              <img src="img/live-beauty.webp" data-alt="img/live-flagman.webp" alt="Живой сайт Photo Session" data-fb loading="lazy" draggable="false" />
             </div>
             <!-- Верхний слой: КАРТИНКА — экспорт из FIGMA -->
             <div class="layer layer--figma">
-              <img src="img/figma-beauty.webp" alt="Макет Flagman Digital в Figma" data-fb loading="lazy" draggable="false" />
+              <img src="img/figma-beauty.webp" data-alt="img/figma-flagman.webp" alt="Макет Photo Session в Figma" data-fb loading="lazy" draggable="false" />
             </div>
             <span class="cmp-badge cmp-badge--l">Figma</span>
             <span class="cmp-badge cmp-badge--r">Live</span>
@@ -705,7 +740,6 @@
           <div class="eyebrow">Process</div>
           <h2>Подход</h2>
           <p>Пока агентство согласовывает бриф — у меня уже второй концепт. Не магия, а пайплайн.</p>
-          <!-- Чип-тизер ведёт к карточке P.S. ниже -->
           <a class="chip" href="#ps"><strong>P.S.</strong> порядок этапов — намеренный</a>
         </div>
 
@@ -743,9 +777,7 @@
             </div>
           </div>
 
-          <!-- ═══════════════════════════════════════════════════════════
-               БЛОК 5.5 · P.S. — почему продукт раньше Figma
-               ═══════════════════════════════════════════════════════════ -->
+          <!-- ═══ БЛОК 5.5 · P.S. — почему продукт раньше Figma ═══ -->
           <div class="ps-card reveal" id="ps">
             <div class="ps-head">
               <span class="ps-badge">P.S.</span>
@@ -830,6 +862,8 @@
 
     <!-- ═══════════════════════════════════════════════════════════════
          БЛОК 7 · КОНТАКТ / ФУТЕР
+         Telegram: t.me/WwwValera (БЗ @ в пути!)
+         Email: mailto:volynia7@yandex.ru (БЕЗ mailto: будет 404)
          ═══════════════════════════════════════════════════════════════ -->
     <footer class="footer" id="contact">
       <div class="container">
@@ -838,18 +872,14 @@
             <div class="eyebrow">Contact / Next project</div>
             <h2>Есть бриф? Соберу первый концепт <strong>быстрее, чем ты ожидаешь.</strong></h2>
             <p class="lead">Без «как-нибудь нормально». Либо сильно — либо никак. Пиши, обсудим задачу.</p>
-            <div class="hero-actions">
-              <!-- ЗАМЕНИ: ТВОЙ_НИК на свой ник в Telegram (здесь и в строке ниже) -->
-              <a class="btn btn-primary" href="https://t.me/@WwwValera" target="_blank" rel="noopener">Написать в Telegram ↗</a>
-            </div>
           </div>
           <div class="contact-block">
-            <!-- ЗАМЕНИ: свой Telegram -->
-            <a class="contact-row" href="https://t.me/@WwwValera" target="_blank" rel="noopener">
+            <!-- URL: Telegram — правильно t.me/WwwValera, без @ -->
+            <a class="contact-row" href="https://t.me/WwwValera" target="_blank" rel="noopener">
               <span>Telegram</span><span>@WwwValera</span>
             </a>
-            <!-- ЗАМЕНИ: свой email (href и текст) -->
-            <a class="contact-row" href="volynia7@yandex.ru">
+            <!-- URL: Email — обязательно mailto: -->
+            <a class="contact-row" href="mailto:volynia7@yandex.ru">
               <span>Email</span><span>volynia7@yandex.ru</span>
             </a>
             <!-- URL: GitHub -->
@@ -906,9 +936,9 @@
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var finePointer = window.matchMedia('(pointer: fine)').matches;
 
-    /* ── Заглушки картинок: нет файла — «Скрин скоро будет» + имя файла ── */
+    /* ── Заглушки картинок + запасной src из data-alt ── */
     function armFallback(img) {
-      var apply = function () {
+      function makePh() {
         if (img.dataset.fbDone) return;
         img.dataset.fbDone = '1';
         var ph = document.createElement('div');
@@ -919,9 +949,17 @@
         p.className = 'img-ph-path'; p.textContent = img.getAttribute('src') || '';
         ph.appendChild(t); ph.appendChild(p);
         if (img.parentNode) img.parentNode.replaceChild(ph, img);
-      };
-      img.addEventListener('error', apply, { once: true });
-      if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) apply();
+      }
+      function onErr() {
+        if (img.dataset.alt && !img.dataset.altTried) {
+          img.dataset.altTried = '1';
+          img.src = img.dataset.alt;
+          return;
+        }
+        makePh();
+      }
+      img.addEventListener('error', onErr);
+      if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) onErr();
     }
     $$('img[data-fb]').forEach(armFallback);
 
@@ -983,7 +1021,7 @@
       tiltWrap.addEventListener('pointerleave', function () { tiltEl.style.transform = ''; });
     }
 
-    /* ── Слайдер Figma ↔ Live: мышь, палец, клавиатура, dblclick — сброс ── */
+    /* ── Слайдер Figma ↔ Live ── */
     var cmp = $('#compare-slider');
     if (cmp) {
       var handle = $('.compare-handle', cmp);
