@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       ПОРТФОЛИО · AI WEB DESIGN · стиль резюме (тёмное стекло + лайм)
+       ═══════════════════════════════════════════════════════════════════
+       КОНЦЕПЦИЯ: сначала живой продукт, потом Figma — если ещё нужна.
+       Порядок этапов в «Подходе» намеренный: 03 Launch → 04 Design.
+       Разъяснение — в яркой карточке P.S. (БЛОК 5.5).
+
+       КАРТА ФАЙЛА:
+         БЛОК 0 · SEO и мета
+         БЛОК 1 · Шапка (без B2B-кнопки, только «Резюме»)
+         БЛОК 2 · Hero (первый экран, влезает без прокрутки)
+         БЛОК 3 · Работы (4 карточки + лайтбокс-кейсы)
+         БЛОК 4 · Слайдер «Figma ↔ Live»
+         БЛОК 5 · Подход (01 ЦА → 02 Промпт → 03 Launch → 04 Figma)
+         БЛОК 5.5 · P.S. — почему продукт раньше Figma
+         БЛОК 6 · Стек
+         БЛОК 7 · Контакт / футер
+         БЛОК 8 · Лайтбокс
+         БЛОК 9 · Скрипты
+
+       ЧЕК-ЛИСТ КАРТИНОК (папка img/):
+         img/flagman-cover.webp · flagman-1.webp · flagman-2.webp
+         img/beauty-cover.webp  · beauty-1.webp  · beauty-2.webp
+         img/water-cover.webp   · water-1.webp   · water-2.webp
+         img/photo-cover.webp   · photo-1.webp   · photo-2.webp
+         img/figma-flagman.webp — слайдер: экспорт фрейма Figma (1600×1000)
+         img/live-flagman.webp  — слайдер: скрин живого сайта (та же ширина!)
+         img/og-cover.jpg       — превью ссылки (1200×630)
+       Нет файла — появится заглушка с его именем, страница не ломается.
+
+       ЗАМЕНИ на своё: Telegram (2 места), email, имя репозитория в og:url/canonical.
+       ═══════════════════════════════════════════════════════════════════ -->
+
+  <!-- ═══ БЛОК 0 · SEO И МЕТА ═══ -->
+  <title>Валерий Волынец — AI Web Design | Портфолио</title>
+  <meta name="description" content="AI Web Design: сначала живой продукт, потом Figma — если нужно. Четыре сайта уже онлайн: смотри, листай, тести." />
+  <meta name="theme-color" content="#0f1115" />
+  <!-- ЗАМЕНИ: «portfolio» на имя своего репозитория (2 места ниже) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Валерий Волынец — AI Web Design | Портфолио" />
+  <meta property="og:description" content="Сначала живой продукт, потом Figma — если нужно. Четыре сайта уже онлайн." />
+  <meta property="og:url" content="https://volynia713-pixel.github.io/portfolio/" />
+  <meta property="og:image" content="https://volynia713-pixel.github.io/portfolio/img/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <link rel="canonical" href="https://volynia713-pixel.github.io/portfolio/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090c'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23d8ff62'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══ ТОКЕНЫ — из резюме ═══ */
+    :root {
+      --bg: #09090c;
+      --bg-soft: #111116;
+      --panel: rgba(255,255,255,0.055);
+      --panel-strong: rgba(255,255,255,0.08);
+      --line: rgba(255,255,255,0.12);
+      --text: #f3f4f7;
+      --muted: #a4a8b3;
+      --soft: #7f8594;
+      --accent: #d8ff62;
+      --accent-2: #91f0ff;
+      --danger: #ff6b6b;
+      --shadow: 0 30px 90px rgba(0,0,0,0.45);
+      --radius-xl: 32px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --max: 1320px;
+      --nav-h: 64px;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); scrollbar-color: rgba(216,255,98,0.4) #0b0c10; scrollbar-width: thin; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #0a0b10 0%, #09090c 100%);
+      letter-spacing: 0.01em;
+    }
+    /* Скроллбар в палитре страницы */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #0b0c10; }
+    ::-webkit-scrollbar-thumb { background: rgba(216,255,98,0.22); border-radius: 8px; border: 2px solid #0b0c10; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(216,255,98,0.45); }
+
+    /* фирменная сетка-миллиметровка */
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.08));
+      z-index: 0;
+    }
+    /* лёгкое зерно */
+    body::after {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; opacity: 0.05; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    }
+    /* дрейфующие световые пятна */
+    .aura { position: fixed; border-radius: 50%; filter: blur(90px); pointer-events: none; z-index: 0; }
+    .aura--lime { width: 52vmax; height: 52vmax; top: -18vmax; right: -12vmax; background: radial-gradient(circle, rgba(216,255,98,0.15), transparent 60%); animation: drift1 30s ease-in-out infinite alternate; }
+    .aura--cyan { width: 46vmax; height: 46vmax; bottom: -20vmax; left: -14vmax; background: radial-gradient(circle, rgba(145,240,255,0.12), transparent 60%); animation: drift2 36s ease-in-out infinite alternate; }
+    @keyframes drift1 { to { transform: translate(-8vmax, 10vmax) scale(1.08); } }
+    @keyframes drift2 { to { transform: translate(10vmax, -8vmax) scale(1.05); } }
+
+    ::selection { background: var(--accent); color: #0b0c0f; }
+    img { -webkit-user-drag: none; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .container { width: min(calc(100% - 32px), var(--max)); margin: 0 auto; position: relative; z-index: 1; }
+    main { padding-top: var(--nav-h); position: relative; z-index: 1; }
+    section { scroll-margin-top: calc(var(--nav-h) + 16px); }
+
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.18em; font-size: 11px; color: var(--soft); }
+    .highlight { color: var(--accent); }
+
+    /* ═══ КНОПКИ — компактные ═══ */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 42px; padding: 0 18px; border-radius: 999px;
+      font: 600 13px/1 Inter, sans-serif; letter-spacing: 0.02em;
+      border: 1px solid var(--line); background: rgba(255,255,255,0.04);
+      color: var(--text); cursor: pointer; text-decoration: none; white-space: nowrap;
+      transition: transform .25s, border-color .25s, background .25s, box-shadow .25s, color .25s;
+    }
+    .btn:hover { border-color: rgba(255,255,255,0.28); background: rgba(255,255,255,0.07); transform: translateY(-1px); }
+    .btn:active { transform: translateY(0) scale(0.98); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #0b0c0f; font-weight: 700; }
+    .btn-primary:hover { background: #e4ff8a; border-color: #e4ff8a; box-shadow: 0 8px 30px rgba(216,255,98,0.25); }
+    .btn-lime { color: var(--accent); border-color: rgba(216,255,98,0.4); background: rgba(216,255,98,0.06); }
+    .btn-lime:hover { background: rgba(216,255,98,0.12); border-color: rgba(216,255,98,0.6); }
+    .btn-sm { height: 36px; padding: 0 14px; font-size: 12px; }
+
+    /* ═══ ЧИПЫ И ТЕГИ ═══ */
+    .chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 34px; padding: 7px 12px; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(255,255,255,0.035);
+      color: var(--muted); font-size: 12px;
+    }
+    .chip strong { color: var(--text); font-weight: 700; }
+    a.chip { text-decoration: none; transition: border-color .2s, background .2s; }
+    a.chip:hover { border-color: rgba(216,255,98,0.45); background: rgba(216,255,98,0.06); }
+    a.chip:hover strong { color: var(--accent); }
+    .tag { font-size: 11px; color: var(--text); padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.04); }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cat {
+      font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--accent); border: 1px solid rgba(216,255,98,0.35);
+      background: rgba(216,255,98,0.07); padding: 6px 10px; border-radius: 999px; white-space: nowrap;
+    }
+
+    /* ═══ БЛОК 1 · ШАПКА ═══ */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      background: rgba(9,9,12,0.68); border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-inner { height: var(--nav-h); display: flex; align-items: center; gap: 14px; }
+    .brand { display: flex; flex-direction: column; line-height: 1.15; text-decoration: none; color: var(--text); }
+    .brand strong { font-size: 14px; letter-spacing: -0.01em; }
+    .brand span { font-size: 9px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--soft); }
+    .nav-links { display: flex; gap: 2px; margin-left: auto; }
+    .nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; padding: 8px 12px; border-radius: 999px; transition: color .2s, background .2s; }
+    .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    .nav-links a.active { color: var(--accent); background: rgba(216,255,98,0.08); }
+    .nav-actions { display: flex; gap: 8px; align-items: center; }
+
+    /* ═══ БЛОК 2 · HERO ═══ */
+    .hero { padding: 20px 0 14px; }
+    .hero-card {
+      position: relative; overflow: hidden;
+      border-radius: var(--radius-xl); border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.035));
+      box-shadow: var(--shadow); padding: 32px;
+    }
+    .hero-card::after {
+      content: ""; position: absolute; inset: auto -20% -45% auto;
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, rgba(216,255,98,0.16), transparent 62%);
+      filter: blur(18px); pointer-events: none;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; position: relative; z-index: 1; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    h1 { margin: 10px 0 0; font-size: clamp(36px, 5.4vw, 68px); line-height: 0.98; letter-spacing: -0.045em; font-weight: 800; }
+    .headline-sub { margin: 18px 0 0; max-width: 58ch; font-size: clamp(15px, 1.6vw, 18px); line-height: 1.7; color: #d7d9df; }
+    .headline-sub strong { color: var(--accent); font-weight: 700; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 22px; }
+    .stat { border-radius: 18px; padding: 16px; border: 1px solid var(--line); background: rgba(255,255,255,0.04); }
+    .stat-value { font-size: clamp(22px, 2.6vw, 32px); font-weight: 800; line-height: 1; letter-spacing: -0.05em; margin-bottom: 7px; }
+    .stat-label { color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+    .hero-side { perspective: 1000px; }
+    .hero-side .frame { transition: transform .3s ease; transform-style: preserve-3d; }
+
+    /* Рамка браузера */
+    .frame { border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: #0d0e13; }
+    .frame-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.04); }
+    .frame-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.18); flex: none; }
+    .frame-url { margin-left: 8px; font-size: 11px; color: var(--soft); letter-spacing: 0.04em; background: rgba(255,255,255,0.04); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+    .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s ease; }
+    .shot-badge {
+      position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 12px 14px; border-radius: 16px;
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      background: rgba(8,8,11,0.5); border: 1px solid rgba(255,255,255,0.10);
+    }
+    .shot-badge .t { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .shot-badge .t strong { display: block; color: var(--text); font-size: 15px; margin-bottom: 2px; }
+
+    /* Заглушка отсутствующей картинки */
+    .img-ph {
+      position: absolute; inset: 0; z-index: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      text-align: center; padding: 16px;
+    }
+    .img-ph::before { content: "＋"; color: var(--accent); font-size: 22px; }
+    .img-ph-title { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .img-ph-path { font-size: 11px; color: var(--soft); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: rgba(255,255,255,0.05); border: 1px dashed var(--line); padding: 4px 10px; border-radius: 8px; max-width: 90%; overflow: hidden; text-overflow: ellipsis; }
+
+    /* ═══ СЕКЦИИ: липкий заголовок слева ═══ */
+    .section { padding: 24px 0; }
+    .section-grid { display: grid; grid-template-columns: 280px minmax(0,1fr); gap: 20px; align-items: start; }
+    .section-title { position: sticky; top: calc(var(--nav-h) + 20px); border-radius: 24px; border: 1px solid var(--line); background: rgba(255,255,255,0.035); padding: 24px; }
+    .section-title h2 { margin: 8px 0 10px; font-size: 28px; letter-spacing: -0.03em; }
+    .section-title p { margin: 0; color: var(--muted); line-height: 1.65; font-size: 14px; }
+    .section-title .chip { margin-top: 16px; }
+
+    /* ═══ БЛОК 3 · КАРТОЧКИ РАБОТ ═══ */
+    .works-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+    .work-card {
+      border-radius: 24px; border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.03));
+      padding: 16px; display: flex; flex-direction: column; gap: 13px;
+      transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+    }
+    /* Ховер без верхних подсвет-линий: подъём + рамка + мягкое свечение */
+    .work-card:hover { transform: translateY(-4px); border-color: rgba(216,255,98,0.35); box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 44px rgba(216,255,98,0.06); }
+    .work-card:hover .shot img { transform: scale(1.035); }
+    .work-card .frame { cursor: pointer; }
+    .work-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .work-num { text-transform: uppercase; letter-spacing: 0.18em; font-size: 11px; color: var(--soft); }
+    .work-card h3 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
+    .work-desc { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.65; }
+    .work-actions { display: flex; gap: 10px; margin-top: auto; flex-wrap: wrap; }
+
+    /* ═══ БЛОК 4 · СЛАЙДЕР FIGMA ↔ LIVE ═══ */
+    .compare { position: relative; aspect-ratio: 16 / 10; --pos: 50%; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: #0d0e13; cursor: ew-resize; user-select: none; touch-action: pan-y; }
+    .compare .layer { position: absolute; inset: 0; }
+    .compare .layer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .layer--figma { z-index: 2; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+    .compare-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; z-index: 3; transform: translateX(-1px); background: linear-gradient(180deg, transparent, var(--accent) 15%, var(--accent) 85%, transparent); }
+    .compare-grip {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      background: rgba(10,10,14,0.6); border: 1px solid rgba(216,255,98,0.55);
+      color: var(--accent); font-size: 14px; letter-spacing: 3px; font-weight: 700;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+      animation: gripPulse 2.2s ease-out 1.2s 2;
+    }
+    .compare-handle:focus-visible { outline: none; }
+    .compare-handle:focus-visible .compare-grip { outline: 2px solid var(--accent); outline-offset: 3px; }
+    @keyframes gripPulse {
+      0%, 100% { box-shadow: 0 8px 30px rgba(0,0,0,0.5), 0 0 0 0 rgba(216,255,98,0.35); }
+      50% { box-shadow: 0 8px 30px rgba(0,0,0,0.5), 0 0 0 14px rgba(216,255,98,0); }
+    }
+    .cmp-badge { position: absolute; top: 12px; z-index: 4; pointer-events: none; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text); padding: 7px 12px; border-radius: 999px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); background: rgba(8,8,11,0.55); border: 1px solid rgba(255,255,255,0.12); }
+    .cmp-badge--l { left: 12px; color: var(--accent-2); }
+    .cmp-badge--r { right: 12px; color: var(--accent); }
+    .compare-caption { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; flex-wrap: wrap; }
+    .cmp-meta { display: flex; flex-direction: column; gap: 3px; }
+    .cmp-meta strong { font-size: 14px; letter-spacing: -0.01em; }
+    .cmp-meta span { font-size: 11.5px; color: var(--soft); letter-spacing: 0.06em; }
+
+    /* ═══ БЛОК 5 · ЭТАПЫ ═══ */
+    .xp-list { display: grid; gap: 14px; }
+    .xp-item { display: grid; grid-template-columns: 160px minmax(0,1fr); gap: 18px; border-radius: 22px; border: 1px solid var(--line); background: rgba(255,255,255,0.04); padding: 22px; }
+    .xp-meta { color: var(--soft); font-size: 12px; line-height: 1.7; text-transform: uppercase; letter-spacing: 0.1em; }
+    .xp-meta strong { display: block; color: var(--accent); font-size: 13px; }
+    .xp-opt { display: inline-block; margin-top: 8px; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-2); border: 1px dashed rgba(145,240,255,0.5); background: rgba(145,240,255,0.05); padding: 5px 9px; border-radius: 999px; }
+    .xp-content h4 { margin: 0 0 8px; font-size: 19px; letter-spacing: -0.02em; }
+    .xp-content p { margin: 0 0 12px; color: #d9dbe1; line-height: 1.75; font-size: 14.5px; }
+
+    /* ═══ БЛОК 5.5 · P.S. — яркий, но не кричащий ═══ */
+    .ps-card {
+      position: relative; overflow: hidden;
+      border-radius: 22px; border: 1px solid rgba(216,255,98,0.32);
+      background: linear-gradient(135deg, rgba(216,255,98,0.09), rgba(255,255,255,0.03) 46%, rgba(145,240,255,0.06));
+      padding: 24px; scroll-margin-top: calc(var(--nav-h) + 16px);
+    }
+    .ps-card::after { content: ""; position: absolute; right: -60px; bottom: -80px; width: 240px; height: 240px; background: radial-gradient(circle, rgba(216,255,98,0.14), transparent 60%); filter: blur(14px); pointer-events: none; }
+    .ps-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; flex-wrap: wrap; position: relative; z-index: 1; }
+    .ps-badge { background: var(--accent); color: #0b0c0f; font-weight: 800; font-size: 14px; padding: 8px 14px; border-radius: 12px; letter-spacing: 0.02em; box-shadow: 0 6px 24px rgba(216,255,98,0.28); flex: none; }
+    .ps-head h4 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
+    .ps-card > p { margin: 0; color: #d9dbe1; line-height: 1.75; font-size: 14.5px; max-width: 74ch; position: relative; z-index: 1; }
+    .ps-card > p strong { color: var(--accent); font-weight: 700; }
+    .ps-lanes { display: grid; gap: 10px; margin-top: 16px; position: relative; z-index: 1; }
+    .ps-lane { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(9,9,12,0.35); font-size: 12px; }
+    .ps-who { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; padding: 5px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); flex: none; }
+    .ps-lane--new .ps-who { color: #0b0c0f; background: var(--accent); border-color: var(--accent); font-weight: 700; }
+    .ps-step { padding: 5px 9px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.04); color: var(--muted); white-space: nowrap; }
+    .ps-lane--new .ps-step { color: var(--text); border-color: rgba(216,255,98,0.3); background: rgba(216,255,98,0.06); }
+    .ps-arr { color: var(--soft); flex: none; }
+    .ps-lane--new .ps-arr { color: rgba(216,255,98,0.7); }
+    .ps-time { margin-left: auto; padding: 5px 10px; border-radius: 999px; font-weight: 700; font-size: 11px; letter-spacing: 0.08em; flex: none; }
+    .ps-time--slow { color: #ff8f8f; border: 1px solid rgba(255,107,107,0.4); background: rgba(255,107,107,0.08); }
+    .ps-time--fast { color: #0b0c0f; background: var(--accent); }
+    .ps-optional { padding: 5px 10px; border-radius: 999px; border: 1px dashed rgba(145,240,255,0.5); color: var(--accent-2); background: rgba(145,240,255,0.06); white-space: nowrap; flex: none; }
+    .ps-punch { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 16px; font-weight: 700; position: relative; z-index: 1; flex-wrap: wrap; }
+    .ps-punch .accent-line { margin: 0; }
+    .ps-punch strong { color: var(--accent); }
+
+    /* ═══ БЛОК 6 · СТЕК ═══ */
+    .stack-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+    .list-card { border-radius: 22px; border: 1px solid var(--line); background: rgba(255,255,255,0.035); padding: 22px; }
+    .list-card h4 { margin: 0 0 14px; font-size: 17px; letter-spacing: -0.02em; }
+    .accent-line { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 12px; color: var(--accent); font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; }
+    .accent-line::before { content: ""; width: 32px; height: 1px; background: linear-gradient(90deg, var(--accent), transparent); }
+
+    /* ═══ БЛОК 7 · ФУТЕР ═══ */
+    .footer { padding: 24px 0 10px; }
+    .footer-card { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; border-radius: var(--radius-xl); border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03)); padding: 30px; box-shadow: var(--shadow); }
+    .footer-card h2 { margin: 10px 0 12px; font-size: clamp(26px, 3.4vw, 40px); letter-spacing: -0.035em; line-height: 1.1; }
+    .footer-card h2 strong { color: var(--accent); }
+    .footer-card .lead { margin: 0 0 20px; color: #d7d9df; line-height: 1.7; font-size: 15px; max-width: 52ch; }
+    .contact-block { display: grid; gap: 10px; align-content: start; }
+    .contact-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 16px; border-radius: 16px; border: 1px solid var(--line); background: rgba(255,255,255,0.035); text-decoration: none; transition: border-color .25s, background .25s; }
+    a.contact-row:hover { border-color: rgba(216,255,98,0.4); background: rgba(255,255,255,0.055); }
+    .contact-row span:first-child { color: var(--soft); text-transform: uppercase; letter-spacing: 0.12em; font-size: 10px; }
+    .contact-row span:last-child { color: var(--text); text-align: right; font-size: 13.5px; }
+    .legal { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 16px 0 40px; font-size: 12px; color: var(--soft); }
+
+    /* ═══ БЛОК 8 · ЛАЙТБОКС ═══ */
+    .lb { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(6,7,10,0.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; transition: opacity .22s ease; }
+    .lb.open { opacity: 1; }
+    .lb-dialog { width: min(1120px, 100%); max-height: min(88vh, 920px); overflow: auto; border-radius: 26px; border: 1px solid var(--line); background: linear-gradient(180deg, #14151c, #0e0f14); box-shadow: var(--shadow); padding: 22px; transform: translateY(12px); transition: transform .22s ease; scrollbar-color: rgba(216,255,98,0.35) #0e0f14; }
+    .lb.open .lb-dialog { transform: none; }
+    .lb-dialog::-webkit-scrollbar { width: 8px; }
+    .lb-dialog::-webkit-scrollbar-track { background: #0e0f14; }
+    .lb-dialog::-webkit-scrollbar-thumb { background: rgba(216,255,98,0.25); border-radius: 8px; }
+    .lb-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .lb-close { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255,255,255,0.05); color: var(--text); font-size: 14px; cursor: pointer; transition: border-color .2s, color .2s; }
+    .lb-close:hover { border-color: rgba(216,255,98,0.5); color: var(--accent); }
+    .lb-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 20px; }
+    .lb-stage { position: relative; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #0b0c11; }
+    .lb-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); color: var(--text); font-size: 15px; cursor: pointer; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); background: rgba(8,8,11,0.55); transition: border-color .2s, color .2s; }
+    .lb-nav:hover { border-color: rgba(216,255,98,0.55); color: var(--accent); }
+    .lb-prev { left: 10px; } .lb-next { right: 10px; }
+    .lb-counter { position: absolute; top: 10px; right: 10px; z-index: 3; font-size: 11px; color: var(--muted); padding: 6px 10px; border-radius: 999px; background: rgba(8,8,11,0.55); border: 1px solid rgba(255,255,255,0.12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .lb-dots { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+    .lb-dot { width: 8px; height: 8px; border-radius: 50%; padding: 0; border: 1px solid var(--line); background: rgba(255,255,255,0.12); cursor: pointer; transition: transform .2s, background .2s; }
+    .lb-dot.active { background: var(--accent); border-color: var(--accent); transform: scale(1.25); }
+    .lb-info h3 { margin: 0 0 10px; font-size: 23px; letter-spacing: -0.02em; }
+    .lb-info .cat { display: inline-block; margin-bottom: 12px; }
+    .lb-info p { margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .lb-meta { display: grid; gap: 8px; margin-bottom: 16px; }
+    .lb-meta-row { display: flex; justify-content: space-between; gap: 14px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,0.035); }
+    .lb-meta-row span:first-child { color: var(--soft); text-transform: uppercase; letter-spacing: 0.12em; font-size: 10px; padding-top: 2px; }
+    .lb-meta-row span:last-child { color: var(--text); text-align: right; font-size: 13px; line-height: 1.5; }
+    .lb-info .btn { width: 100%; }
+
+    /* ═══ Появление: hero каскадом при загрузке, секции при скролле ═══ */
+    html.js [data-stage] { opacity: 0; transform: translateY(14px); animation: stageIn .7s cubic-bezier(.2,.7,.25,1) var(--d, 0s) forwards; }
+    @keyframes stageIn { to { opacity: 1; transform: none; } }
+    html.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+    html.js .reveal.visible { opacity: 1; transform: none; }
+
+    /* ═══ Hero влезает в экран на десктопе ═══ */
+    @media (min-width: 1101px) {
+      .hero { min-height: calc(100vh - var(--nav-h)); min-height: calc(100svh - var(--nav-h)); display: flex; align-items: center; }
+      .hero .container { width: min(calc(100% - 32px), var(--max)); }
+    }
+    @media (min-width: 1101px) and (max-height: 820px) {
+      h1 { font-size: clamp(34px, 4.4vw, 54px); }
+      .hero-card { padding: 24px; }
+      .headline-sub { margin-top: 14px; font-size: 15px; }
+      .hero-actions { margin-top: 16px; }
+      .stat-grid { margin-top: 16px; }
+      .stat { padding: 13px; }
+    }
+
+    /* ═══ Адаптив ═══ */
+    @media (max-width: 1100px) {
+      .hero-grid, .footer-card, .section-grid, .lb-grid { grid-template-columns: 1fr; }
+      .section-title { position: static; }
+    }
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .nav-actions { margin-left: auto; }
+      .hero-card, .section-title, .footer-card, .xp-item, .list-card, .ps-card { padding: 20px; }
+      .works-grid, .stack-grid, .stat-grid { grid-template-columns: 1fr; }
+      .xp-item { grid-template-columns: 1fr; gap: 8px; }
+      .lb-dialog { padding: 16px; }
+      .ps-time { margin-left: 0; }
+      .legal { justify-content: center; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      html.js .reveal, html.js [data-stage] { opacity: 1; transform: none; transition: none; animation: none; }
+      .compare-grip, .aura { animation: none; }
+      .work-card, .shot img, .btn, .hero-side .frame { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- дрейфующий свет фона -->
+  <div class="aura aura--lime" aria-hidden="true"></div>
+  <div class="aura aura--cyan" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       БЛОК 1 · ШАПКА — портфолио, без B2B-кнопки
+       ═══════════════════════════════════════════════════════════════ -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <strong>Валерий Волынец</strong>
+        <span>AI Web Design</span>
+      </a>
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="#works">Работы</a>
+        <a href="#compare">Figma ↔ Live</a>
+        <a href="#process">Подход</a>
+        <a href="#stack">Стек</a>
+        <a href="#contact">Контакт</a>
+      </nav>
+      <div class="nav-actions">
+        <!-- URL: резюме -->
+        <a class="btn btn-sm" href="https://volynia713-pixel.github.io/resume/" target="_blank" rel="noopener">Резюме ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         БЛОК 2 · HERO — продукт сначала, Figma потом
+         ═══════════════════════════════════════════════════════════════ -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-grid">
+            <div>
+              <div class="meta-row" data-stage style="--d:.05s">
+                <div class="chip"><strong>Фокус</strong> AI-first Web</div>
+                <div class="chip"><strong>Пайплайн</strong> ЦА → промпт → код → live</div>
+                <div class="chip"><strong>Инструменты</strong> Figma + AI + HTML/CSS</div>
+              </div>
+              <div class="eyebrow" data-stage style="--d:.12s">Portfolio / AI Web Design / v1.0</div>
+              <h1 data-stage style="--d:.18s">AI Web Design: от&nbsp;брифа до&nbsp;<span class="highlight">живого сайта</span></h1>
+              <p class="headline-sub" data-stage style="--d:.26s">
+                Пока студии неделями согласовывают макеты, я собираю <strong>готовый продукт</strong> —
+                сайт, который уже можно смотреть, листать, тестить и запускать.
+                Figma&nbsp;— потом, если ещё понадобится. Четыре таких сайта уже в&nbsp;онлайне:
+                ниже можно потрогать каждый.
+              </p>
+              <div class="hero-actions" data-stage style="--d:.34s">
+                <a class="btn btn-primary" href="#works">Смотреть работы ↓</a>
+                <!-- URL: резюме -->
+                <a class="btn" href="https://volynia713-pixel.github.io/resume/" target="_blank" rel="noopener">Резюме ↗</a>
+              </div>
+              <div class="stat-grid" data-stage style="--d:.42s">
+                <div class="stat">
+                  <div class="stat-value">04</div>
+                  <div class="stat-label">живых сайта на GitHub Pages</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-value">01</div>
+                  <div class="stat-label">пайплайн: бриф → промпт → код → live</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-value">AI</div>
+                  <div class="stat-label">на каждом этапе: тексты, визуал, код</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-side" data-stage style="--d:.3s">
+              <div class="frame">
+                <div class="frame-bar">
+                  <span class="frame-dot"></span><span class="frame-dot"></span><span class="frame-dot"></span>
+                  <span class="frame-url">volynia713-pixel.github.io/Flagman-digital</span>
+                </div>
+                <div class="shot">
+                  <!-- КАРТИНКА: главный скрин первого экрана -->
+                  <img src="img/flagman-cover.webp" alt="Скрин сайта Flagman Digital" data-fb fetchpriority="high" />
+                  <div class="shot-badge">
+                    <div class="t"><strong>Flagman Digital</strong>Премиальный брендинг · live on GitHub Pages</div>
+                    <!-- URL: живой сайт Flagman -->
+                    <a class="btn btn-sm btn-lime" href="https://volynia713-pixel.github.io/Flagman-digital/" target="_blank" rel="noopener">Открыть ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         БЛОК 3 · РАБОТЫ
+         НОВЫЙ ПРОЕКТ: скопируй один <article class="work-card">…</article>,
+         поменяй тексты, URL и data-imgs (скрины кейса через запятую).
+         ═══════════════════════════════════════════════════════════════ -->
+    <section class="section" id="works">
+      <div class="container section-grid">
+        <div class="section-title reveal">
+          <div class="eyebrow">Selected works</div>
+          <h2>Работы</h2>
+          <p>Четыре проекта — четыре разные аудитории. «Кейс» — скрины и детали, «Live» — сайт в онлайне.</p>
+          <div class="chip"><strong>04</strong> / online</div>
+        </div>
+
+        <div class="works-grid">
+
+          <!-- ── КАРТОЧКА 01 · FLAGMAN DIGITAL ── -->
+          <article class="work-card reveal"
+            data-imgs="img/flagman-cover.webp, img/flagman-1.webp, img/flagman-2.webp"
+            data-role="Концепт, дизайн, верстка, запуск"
+            data-tools="AI-генерация, HTML/CSS/JS, Figma"
+            data-ai="Концепт, тексты, ускорение верстки">
+            <div class="frame">
+              <div class="frame-bar">
+                <span class="frame-dot"></span><span class="frame-dot"></span><span class="frame-dot"></span>
+                <span class="frame-url">…/Flagman-digital</span>
+              </div>
+              <div class="shot">
+                <!-- КАРТИНКА: обложка Flagman -->
+                <img src="img/flagman-cover.webp" alt="Flagman Digital — обложка" data-fb loading="lazy" />
+              </div>
+            </div>
+            <div class="work-top">
+              <span class="work-num">Case / 01</span>
+              <span class="cat">Premium / Brand</span>
+            </div>
+            <h3>Flagman Digital</h3>
+            <p class="work-desc">Бренд как система: упаковка, digital, пространство. Тёмный премиум, который не кричит, а весит.</p>
+            <div class="work-actions">
+              <!-- URL: живой сайт Flagman -->
+              <a class="btn btn-sm btn-lime" href="https://volynia713-pixel.github.io/Flagman-digital/" target="_blank" rel="noopener">Live сайт ↗</a>
+              <button class="btn btn-sm js-case" type="button">Смотреть кейс</button>
+            </div>
+          </article>
+
+          <!-- ── КАРТОЧКА 02 · НОВАЯ ТЫ ── -->
+          <article class="work-card reveal"
+            data-imgs="img/beauty-cover.webp, img/beauty-1.webp, img/beauty-2.webp"
+            data-role="Структура, дизайн, верстка, запуск"
+            data-tools="AI-тексты, HTML/CSS/JS, Figma"
+            data-ai="Офферы и тексты, верстка">
+            <div class="frame">
+              <div class="frame-bar">
+                <span class="frame-dot"></span><span class="frame-dot"></span><span class="frame-dot"></span>
+                <span class="frame-url">…/beauty-salon</span>
+              </div>
+              <div class="shot">
+                <!-- КАРТИНКА: обложка beauty-salon -->
+                <img src="img/beauty-cover.webp" alt="НоваЯ Ты — обложка" data-fb loading="lazy" />
+              </div>
+            </div>
+            <div class="work-top">
+              <span class="work-num">Case / 02</span>
+              <span class="cat">Beauty / Clinic</span>
+            </div>
+            <h3>НоваЯ Ты</h3>
+            <p class="work-desc">Красота, которая не кричит. Спокойный интерфейс, прозрачные цены и запись за 15 минут.</p>
+            <div class="work-actions">
+              <!-- URL: живой сайт beauty-salon -->
+              <a class="btn btn-sm btn-lime" href="https://volynia713-pixel.github.io/beauty-salon/" target="_blank" rel="noopener">Live сайт ↗</a>
+              <button class="btn btn-sm js-case" type="button">Смотреть кейс</button>
+            </div>
+          </article>
+
+          <!-- ── КАРТОЧКА 03 · САНТЕХНИК 24/7 ── -->
+          <article class="work-card reveal"
+            data-imgs="img/water-cover.webp, img/water-1.webp, img/water-2.webp"
+            data-role="Конверсионная структура, дизайн, код"
+            data-tools="AI-копирайтинг, HTML/CSS/JS, Figma"
+            data-ai="Офферы под срочный спрос">
+            <div class="frame">
+              <div class="frame-bar">
+                <span class="frame-dot"></span><span class="frame-dot"></span><span class="frame-dot"></span>
+                <span class="frame-url">…/water-craftsman</span>
+              </div>
+              <div class="shot">
+                <!-- КАРТИНКА: обложка water-craftsman -->
+                <img src="img/water-cover.webp" alt="Сантехник 24/7 — обложка" data-fb loading="lazy" />
+              </div>
+            </div>
+            <div class="work-top">
+              <span class="work-num">Case / 03</span>
+              <span class="cat">Conversion / Services</span>
+            </div>
+            <h3>Сантехник 24/7</h3>
+            <p class="work-desc">Когда у клиента потоп, ему не до анимаций. Каждый блок — шаг к звонку за 60 секунд.</p>
+            <div class="work-actions">
+              <!-- URL: живой сайт water-craftsman -->
+              <a class="btn btn-sm btn-lime" href="https://volynia713-pixel.github.io/water-craftsman/" target="_blank" rel="noopener">Live сайт ↗</a>
+              <button class="btn btn-sm js-case" type="button">Смотреть кейс</button>
+            </div>
+          </article>
+
+          <!-- ── КАРТОЧКА 04 · PHOTO SESSION ── -->
+          <article class="work-card reveal"
+            data-imgs="img/photo-cover.webp, img/photo-1.webp, img/photo-2.webp"
+            data-role="Сторителлинг, дизайн, верстка"
+            data-tools="AI-визуал, HTML/CSS/JS, Figma"
+            data-ai="Фотовизуал, сценарий лендинга">
+            <div class="frame">
+              <div class="frame-bar">
+                <span class="frame-dot"></span><span class="frame-dot"></span><span class="frame-dot"></span>
+                <span class="frame-url">…/photo-session</span>
+              </div>
+              <div class="shot">
+                <!-- КАРТИНКА: обложка photo-session -->
+                <img src="img/photo-cover.webp" alt="Photo Session — обложка" data-fb loading="lazy" />
+              </div>
+            </div>
+            <div class="work-top">
+              <span class="work-num">Case / 04</span>
+              <span class="cat">Storytelling / AI</span>
+            </div>
+            <h3>Photo Session</h3>
+            <p class="work-desc">Не каталог услуг, а история про себя. AI-фото + сценарий, который доводит до заявки.</p>
+            <div class="work-actions">
+              <!-- URL: живой сайт photo-session -->
+              <a class="btn btn-sm btn-lime" href="https://volynia713-pixel.github.io/photo-session/" target="_blank" rel="noopener">Live сайт ↗</a>
+              <button class="btn btn-sm js-case" type="button">Смотреть кейс</button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         БЛОК 4 · СЛАЙДЕР «FIGMA ↔ LIVE»
+         Оба скрина: одна ширина (1600×1000), с самого верха страницы.
+         Другой проект в слайдере — поменяй два src и ссылку кнопки.
+         ═══════════════════════════════════════════════════════════════ -->
+    <section class="section" id="compare">
+      <div class="container section-grid">
+        <div class="section-title reveal">
+          <div class="eyebrow">Proof</div>
+          <h2>Макет → Запуск</h2>
+          <p>Тяни шторку: слева — макет из Figma, справа — живой сайт. Найди 10 отличий. Спойлер: их нет.</p>
+        </div>
+
+        <div class="reveal">
+          <div class="compare" id="compare-slider">
+            <!-- Нижний слой: КАРТИНКА — скрин ЖИВОГО сайта -->
+            <div class="layer layer--live">
+              <img src="img/live-beauty.webp" alt="Живой сайт Flagman Digital" data-fb loading="lazy" draggable="false" />
+            </div>
+            <!-- Верхний слой: КАРТИНКА — экспорт из FIGMA -->
+            <div class="layer layer--figma">
+              <img src="img/figma-beauty.webp" alt="Макет Flagman Digital в Figma" data-fb loading="lazy" draggable="false" />
+            </div>
+            <span class="cmp-badge cmp-badge--l">Figma</span>
+            <span class="cmp-badge cmp-badge--r">Live</span>
+            <div class="compare-handle" role="slider" tabindex="0"
+                 aria-label="Шторка сравнения: Figma слева, Live справа"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <div class="compare-grip">‹ ›</div>
+            </div>
+          </div>
+          <div class="compare-caption">
+            <div class="cmp-meta">
+              <strong>Photo Session · десктоп</strong>
+              <span>тяни шторку: мышь · палец · стрелки ← → · двойной клик — сброс</span>
+            </div>
+            <!-- URL: живой сайт проекта в слайдере -->
+            <a class="btn btn-sm btn-lime" href="https://volynia713-pixel.github.io/photo-session/" target="_blank" rel="noopener">Открыть live ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         БЛОК 5 · ПОДХОД — порядок намеренный: 03 Launch → 04 Figma
+         ═══════════════════════════════════════════════════════════════ -->
+    <section class="section" id="process">
+      <div class="container section-grid">
+        <div class="section-title reveal">
+          <div class="eyebrow">Process</div>
+          <h2>Подход</h2>
+          <p>Пока агентство согласовывает бриф — у меня уже второй концепт. Не магия, а пайплайн.</p>
+          <!-- Чип-тизер ведёт к карточке P.S. ниже -->
+          <a class="chip" href="#ps"><strong>P.S.</strong> порядок этапов — намеренный</a>
+        </div>
+
+        <div class="xp-list">
+          <div class="xp-item reveal">
+            <div class="xp-meta"><strong>Этап 01</strong>Audience</div>
+            <div class="xp-content">
+              <h4>Бриф и ЦА</h4>
+              <p>Кто смотрит, чего боится, по каким критериям выбирает. Дизайн начинается с поведения аудитории, а не с мудборда.</p>
+              <div class="tags"><span class="tag">Аналитика</span><span class="tag">Конкуренты</span><span class="tag">Триггеры</span></div>
+            </div>
+          </div>
+          <div class="xp-item reveal">
+            <div class="xp-meta"><strong>Этап 02</strong>Prompt</div>
+            <div class="xp-content">
+              <h4>Промпт и концепт</h4>
+              <p>AI генерит направления, я отбираю и усиливаю. Гипотезы проверяются за часы, а не за недели согласований.</p>
+              <div class="tags"><span class="tag">Prompt Engineering</span><span class="tag">AI-визуал</span><span class="tag">Копирайт</span></div>
+            </div>
+          </div>
+          <div class="xp-item reveal">
+            <div class="xp-meta"><strong>Этап 03</strong>Launch</div>
+            <div class="xp-content">
+              <h4>AI-верстка и запуск</h4>
+              <p>HTML/CSS с AI-ускорением, вычитка руками, деплой на GitHub Pages. Макет и live совпадают — это можно проверить слайдером выше.</p>
+              <div class="tags"><span class="tag">HTML/CSS</span><span class="tag">AI-код</span><span class="tag">GitHub Pages</span></div>
+            </div>
+          </div>
+          <div class="xp-item reveal">
+            <div class="xp-meta"><strong>Этап 04</strong>Design<span class="xp-opt">если нужно</span></div>
+            <div class="xp-content">
+              <h4>Figma-макет</h4>
+              <p>Сетка, типографика, ритм, состояния. Макет — это система, а не красивая картинка: каждый блок знает свою работу.</p>
+              <div class="tags"><span class="tag">Figma</span><span class="tag">UI-кит</span><span class="tag">Адаптив</span></div>
+            </div>
+          </div>
+
+          <!-- ═══════════════════════════════════════════════════════════
+               БЛОК 5.5 · P.S. — почему продукт раньше Figma
+               ═══════════════════════════════════════════════════════════ -->
+          <div class="ps-card reveal" id="ps">
+            <div class="ps-head">
+              <span class="ps-badge">P.S.</span>
+              <h4>Да, именно так: сначала продукт. Figma — потом, если ещё нужна.</h4>
+            </div>
+            <p>
+              Это не перепутанные этапы. Студии рисуют и согласовывают макеты неделями —
+              я сразу собираю <strong>рабочий сайт</strong>, который можно смотреть, листать,
+              тестить и запускать. А Figma делаю <strong>после запуска</strong>, если макет вообще
+              понадобится: для команды, документации или передачи проекта.
+              Макет описывает готовый продукт — а не задерживает его.
+            </p>
+            <div class="ps-lanes" aria-label="Сравнение пайплайнов">
+              <div class="ps-lane ps-lane--old">
+                <span class="ps-who">Студии</span>
+                <span class="ps-step">Бриф</span><span class="ps-arr">→</span>
+                <span class="ps-step">Макет</span><span class="ps-arr">→</span>
+                <span class="ps-step">Согласования</span><span class="ps-arr">→</span>
+                <span class="ps-step">Правки</span><span class="ps-arr">→</span>
+                <span class="ps-step">Код</span><span class="ps-arr">→</span>
+                <span class="ps-step">Live</span>
+                <span class="ps-time ps-time--slow">недели</span>
+              </div>
+              <div class="ps-lane ps-lane--new">
+                <span class="ps-who">Я</span>
+                <span class="ps-step">Бриф</span><span class="ps-arr">→</span>
+                <span class="ps-step">Промпт</span><span class="ps-arr">→</span>
+                <span class="ps-step">Live-продукт</span>
+                <span class="ps-time ps-time--fast">дни</span>
+                <span class="ps-optional">Figma · по желанию</span>
+              </div>
+            </div>
+            <div class="ps-punch">
+              <span class="accent-line">Итог</span>
+              <span>Зачем копать лопатой, если есть <strong>экскаватор</strong>?</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         БЛОК 6 · СТЕК
+         ═══════════════════════════════════════════════════════════════ -->
+    <section class="section" id="stack">
+      <div class="container section-grid">
+        <div class="section-title reveal">
+          <div class="eyebrow">Toolkit</div>
+          <h2>Стек</h2>
+          <p>Инструменты меняются — мышление остаётся. Но эти — в рабочем состоянии прямо сейчас.</p>
+        </div>
+
+        <div class="stack-grid">
+          <div class="list-card reveal">
+            <div class="accent-line">Design</div>
+            <h4>Визуал и система</h4>
+            <div class="tags">
+              <span class="tag">Figma</span><span class="tag">Photoshop</span><span class="tag">Illustrator</span>
+              <span class="tag">CorelDRAW</span><span class="tag">InDesign</span><span class="tag">Арт-дирекшн</span>
+            </div>
+          </div>
+          <div class="list-card reveal">
+            <div class="accent-line">AI</div>
+            <h4>Скорость и гипотезы</h4>
+            <div class="tags">
+              <span class="tag">Prompt Engineering</span><span class="tag">AI-визуал</span><span class="tag">AI-тексты</span>
+              <span class="tag">AI-код</span><span class="tag">Быстрые гипотезы</span>
+            </div>
+          </div>
+          <div class="list-card reveal">
+            <div class="accent-line">Code / Launch</div>
+            <h4>Запуск и жизнь сайта</h4>
+            <div class="tags">
+              <span class="tag">HTML/CSS</span><span class="tag">JS (базовый)</span><span class="tag">Tilda</span>
+              <span class="tag">GitHub Pages</span><span class="tag">Адаптив</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         БЛОК 7 · КОНТАКТ / ФУТЕР
+         ═══════════════════════════════════════════════════════════════ -->
+    <footer class="footer" id="contact">
+      <div class="container">
+        <div class="footer-card reveal">
+          <div>
+            <div class="eyebrow">Contact / Next project</div>
+            <h2>Есть бриф? Соберу первый концепт <strong>быстрее, чем ты ожидаешь.</strong></h2>
+            <p class="lead">Без «как-нибудь нормально». Либо сильно — либо никак. Пиши, обсудим задачу.</p>
+            <div class="hero-actions">
+              <!-- ЗАМЕНИ: ТВОЙ_НИК на свой ник в Telegram (здесь и в строке ниже) -->
+              <a class="btn btn-primary" href="https://t.me/ТВОЙ_НИК" target="_blank" rel="noopener">Написать в Telegram ↗</a>
+            </div>
+          </div>
+          <div class="contact-block">
+            <!-- ЗАМЕНИ: свой Telegram -->
+            <a class="contact-row" href="https://t.me/@WwwValera" target="_blank" rel="noopener">
+              <span>Telegram</span><span>@WwwValera</span>
+            </a>
+            <!-- ЗАМЕНИ: свой email (href и текст) -->
+            <a class="contact-row" href="mailto:your@email.com">
+              <span>Email</span><span>your@email.com</span>
+            </a>
+            <!-- URL: GitHub -->
+            <a class="contact-row" href="https://github.com/volynia713-pixel" target="_blank" rel="noopener">
+              <span>GitHub</span><span>volynia713-pixel</span>
+            </a>
+            <!-- URL: резюме -->
+            <a class="contact-row" href="https://volynia713-pixel.github.io/resume/" target="_blank" rel="noopener">
+              <span>Резюме</span><span>Открыть ↗</span>
+            </a>
+          </div>
+        </div>
+        <div class="legal">
+          <span>© 2026 Валерий Волынец · AI Web Design</span>
+          <span>Собрано вместе с AI · v1.0</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ═══ БЛОК 8 · ЛАЙТБОКС — наполняется из карточек работ автоматически ═══ -->
+  <div class="lb" id="lightbox" role="dialog" aria-modal="true" hidden>
+    <div class="lb-dialog">
+      <div class="lb-head">
+        <span class="eyebrow" id="lb-num">Case</span>
+        <button class="lb-close" type="button" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="lb-grid">
+        <div>
+          <div class="lb-stage">
+            <span class="lb-counter">1 / 1</span>
+            <button class="lb-nav lb-prev" type="button" aria-label="Предыдущий скрин">‹</button>
+            <button class="lb-nav lb-next" type="button" aria-label="Следующий скрин">›</button>
+          </div>
+          <div class="lb-dots"></div>
+        </div>
+        <div class="lb-info">
+          <h3 id="lb-title"></h3>
+          <span class="cat" id="lb-cat"></span>
+          <p id="lb-desc"></p>
+          <div class="lb-meta" id="lb-meta"></div>
+          <a class="btn btn-primary" id="lb-live" href="#" target="_blank" rel="noopener">Открыть live ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ БЛОК 9 · СКРИПТЫ ═══ -->
+  <script>
+  (function () {
+    document.documentElement.classList.add('js');
+    var $ = function (s, c) { return (c || document).querySelector(s); };
+    var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var finePointer = window.matchMedia('(pointer: fine)').matches;
+
+    /* ── Заглушки картинок: нет файла — «Скрин скоро будет» + имя файла ── */
+    function armFallback(img) {
+      var apply = function () {
+        if (img.dataset.fbDone) return;
+        img.dataset.fbDone = '1';
+        var ph = document.createElement('div');
+        ph.className = 'img-ph';
+        var t = document.createElement('span');
+        t.className = 'img-ph-title'; t.textContent = 'Скрин скоро будет';
+        var p = document.createElement('span');
+        p.className = 'img-ph-path'; p.textContent = img.getAttribute('src') || '';
+        ph.appendChild(t); ph.appendChild(p);
+        if (img.parentNode) img.parentNode.replaceChild(ph, img);
+      };
+      img.addEventListener('error', apply, { once: true });
+      if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) apply();
+    }
+    $$('img[data-fb]').forEach(armFallback);
+
+    /* ── Появление секций при скролле ── */
+    var revealEls = $$('.reveal');
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      revealEls.forEach(function (el) { el.classList.add('visible'); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach(function (el) { io.observe(el); });
+    }
+
+    /* ── Подсветка текущего раздела в шапке ── */
+    var navLinks = $$('.nav-links a');
+    var linkById = {};
+    navLinks.forEach(function (a) { linkById[a.getAttribute('href').slice(1)] = a; });
+    function setActive(id) {
+      navLinks.forEach(function (a) { a.classList.remove('active'); });
+      if (id && linkById[id]) linkById[id].classList.add('active');
+    }
+    if ('IntersectionObserver' in window) {
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+      }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+      Object.keys(linkById).forEach(function (id) {
+        var s = document.getElementById(id);
+        if (s) spy.observe(s);
+      });
+      var spyRaf = null;
+      window.addEventListener('scroll', function () {
+        if (spyRaf) return;
+        spyRaf = requestAnimationFrame(function () {
+          spyRaf = null;
+          if (window.scrollY < 80) setActive(null);
+          else if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) setActive('contact');
+        });
+      }, { passive: true });
+    }
+
+    /* ── Лёгкий 3D-наклон hero-рамки за курсором ── */
+    var tiltWrap = $('.hero-side');
+    var tiltEl = tiltWrap && $('.frame', tiltWrap);
+    if (tiltEl && finePointer && !reduceMotion) {
+      var tiltRaf = null;
+      tiltWrap.addEventListener('pointermove', function (e) {
+        if (tiltRaf) return;
+        tiltRaf = requestAnimationFrame(function () {
+          tiltRaf = null;
+          var r = tiltWrap.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - 0.5;
+          var y = (e.clientY - r.top) / r.height - 0.5;
+          tiltEl.style.transform = 'rotateY(' + (x * 4).toFixed(2) + 'deg) rotateX(' + (-y * 3).toFixed(2) + 'deg)';
+        });
+      });
+      tiltWrap.addEventListener('pointerleave', function () { tiltEl.style.transform = ''; });
+    }
+
+    /* ── Слайдер Figma ↔ Live: мышь, палец, клавиатура, dblclick — сброс ── */
+    var cmp = $('#compare-slider');
+    if (cmp) {
+      var handle = $('.compare-handle', cmp);
+      var dragging = false;
+      var setPos = function (p) {
+        p = Math.max(2, Math.min(98, p));
+        cmp.style.setProperty('--pos', p + '%');
+        handle.setAttribute('aria-valuenow', String(Math.round(p)));
+        handle.setAttribute('aria-valuetext', 'Figma ' + Math.round(p) + '% / Live ' + (100 - Math.round(p)) + '%');
+      };
+      var fromEvent = function (e) {
+        var r = cmp.getBoundingClientRect();
+        return (e.clientX - r.left) / r.width * 100;
+      };
+      cmp.addEventListener('pointerdown', function (e) {
+        dragging = true;
+        try { cmp.setPointerCapture(e.pointerId); } catch (err) {}
+        setPos(fromEvent(e));
+        if (e.target.closest('.compare-handle')) handle.focus();
+        e.preventDefault();
+      });
+      cmp.addEventListener('pointermove', function (e) { if (dragging) setPos(fromEvent(e)); });
+      ['pointerup', 'pointercancel'].forEach(function (ev) {
+        cmp.addEventListener(ev, function () { dragging = false; });
+      });
+      cmp.addEventListener('dblclick', function () { setPos(50); });
+      handle.addEventListener('keydown', function (e) {
+        var cur = parseFloat(getComputedStyle(cmp).getPropertyValue('--pos')) || 50;
+        if (e.key === 'ArrowLeft') { setPos(cur - 3); e.preventDefault(); }
+        else if (e.key === 'ArrowRight') { setPos(cur + 3); e.preventDefault(); }
+        else if (e.key === 'Home') { setPos(2); e.preventDefault(); }
+        else if (e.key === 'End') { setPos(98); e.preventDefault(); }
+      });
+    }
+
+    /* ── Лайтбокс кейса ── */
+    var lb = $('#lightbox');
+    if (lb) {
+      var stage = $('.lb-stage', lb), dots = $('.lb-dots', lb), counter = $('.lb-counter', lb);
+      var prev = $('.lb-prev', lb), next = $('.lb-next', lb), closeBtn = $('.lb-close', lb);
+      var elTitle = $('#lb-title'), elCat = $('#lb-cat'), elDesc = $('#lb-desc');
+      var elMeta = $('#lb-meta'), elLive = $('#lb-live'), elNum = $('#lb-num');
+      var imgs = [], idx = 0, lastFocus = null, hideTimer = null;
+
+      function renderSlide() {
+        $$('img, .img-ph', stage).forEach(function (n) { n.remove(); });
+        var img = document.createElement('img');
+        img.alt = elTitle.textContent + ' — скрин ' + (idx + 1);
+        img.draggable = false;
+        armFallback(img);
+        img.src = imgs[idx];
+        stage.appendChild(img);
+        counter.textContent = (idx + 1) + ' / ' + imgs.length;
+        Array.prototype.forEach.call(dots.children, function (d, i) {
+          d.classList.toggle('active', i === idx);
+        });
+      }
+      function nav(d) { idx = (idx + d + imgs.length) % imgs.length; renderSlide(); }
+
+      function open(card) {
+        if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; }
+        var ds = card.dataset;
+        imgs = (ds.imgs || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+        idx = 0;
+        elTitle.textContent = $('h3', card).textContent;
+        elCat.textContent = $('.cat', card).textContent;
+        elDesc.textContent = $('.work-desc', card).textContent;
+        elNum.textContent = $('.work-num', card).textContent;
+        elLive.href = $('.work-actions a', card).href;
+        elMeta.innerHTML = '';
+        [['Роль', ds.role], ['Инструменты', ds.tools], ['AI-часть', ds.ai]].forEach(function (pair) {
+          if (!pair[1]) return;
+          var row = document.createElement('div'); row.className = 'lb-meta-row';
+          var a = document.createElement('span'); a.textContent = pair[0];
+          var b = document.createElement('span'); b.textContent = pair[1];
+          row.appendChild(a); row.appendChild(b); elMeta.appendChild(row);
+        });
+        dots.innerHTML = '';
+        imgs.forEach(function (_, i) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'lb-dot';
+          b.setAttribute('aria-label', 'Скрин ' + (i + 1));
+          b.addEventListener('click', function () { idx = i; renderSlide(); });
+          dots.appendChild(b);
+        });
+        var single = imgs.length < 2;
+        prev.hidden = single; next.hidden = single; dots.hidden = single; counter.hidden = single;
+        renderSlide();
+        lastFocus = document.activeElement;
+        lb.hidden = false;
+        requestAnimationFrame(function () { lb.classList.add('open'); });
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+        lb.setAttribute('aria-label', elTitle.textContent);
+      }
+      function close() {
+        lb.classList.remove('open');
+        document.body.style.overflow = '';
+        if (hideTimer) clearTimeout(hideTimer);
+        hideTimer = setTimeout(function () { lb.hidden = true; hideTimer = null; }, 220);
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+
+      $$('.work-card').forEach(function (card) {
+        $$('.js-case', card).forEach(function (btn) {
+          btn.addEventListener('click', function () { open(card); });
+        });
+        var frame = $('.frame', card);
+        if (frame) frame.addEventListener('click', function () { open(card); });
+      });
+      prev.addEventListener('click', function () { nav(-1); });
+      next.addEventListener('click', function () { nav(1); });
+      closeBtn.addEventListener('click', close);
+      lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+      document.addEventListener('keydown', function (e) {
+        if (lb.hidden) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowRight') nav(1);
+        else if (e.key === 'ArrowLeft') nav(-1);
+        else if (e.key === 'Tab') {
+          var f = $$('a[href], button:not([hidden]), [tabindex]:not([tabindex="-1"])', lb).filter(function (el) { return el.offsetParent !== null; });
+          if (!f.length) return;
+          var first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { last.focus(); e.preventDefault(); }
+          else if (!e.shiftKey && document.activeElement === last) { first.focus(); e.preventDefault(); }
+        }
+      });
+      var sx = 0, sy = 0;
+      stage.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; });
+      stage.addEventListener('pointerup', function (e) {
+        var dx = e.clientX - sx, dy = e.clientY - sy;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) nav(dx < 0 ? 1 : -1);
+      });
+    }
+  })();
+  </script>
+</body>
+</html>
